@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Github_Projects\\C#Work\\MachineEngine_Task\\MatchingEngine_Task.csproj": {}
+    "D:\\Github_Projects\\C#Work\\MatchingEngine_Task\\MatchingEngine_Task.csproj": {}
   },
   "projects": {
-    "D:\\Github_Projects\\C#Work\\MachineEngine_Task\\MatchingEngine_Task.csproj": {
+    "D:\\Github_Projects\\C#Work\\MatchingEngine_Task\\MatchingEngine_Task.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Github_Projects\\C#Work\\MachineEngine_Task\\MatchingEngine_Task.csproj",
+        "projectUniqueName": "D:\\Github_Projects\\C#Work\\MatchingEngine_Task\\MatchingEngine_Task.csproj",
         "projectName": "MatchingEngine_Task",
-        "projectPath": "D:\\Github_Projects\\C#Work\\MachineEngine_Task\\MatchingEngine_Task.csproj",
+        "projectPath": "D:\\Github_Projects\\C#Work\\MatchingEngine_Task\\MatchingEngine_Task.csproj",
         "packagesPath": "C:\\Users\\ankit\\.nuget\\packages\\",
-        "outputPath": "D:\\Github_Projects\\C#Work\\MachineEngine_Task\\obj\\",
+        "outputPath": "D:\\Github_Projects\\C#Work\\MatchingEngine_Task\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ankit\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -41,13 +41,17 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "AngleSharp": {
+              "target": "Package",
+              "version": "[1.7.1, )"
+            },
             "DotNetSeleniumExtras.PageObjects": {
               "target": "Package",
               "version": "[3.11.0, )"
@@ -76,6 +80,10 @@
               "target": "Package",
               "version": "[4.11.0, )"
             },
+            "WebDriverManager": {
+              "target": "Package",
+              "version": "[2.17.7, )"
+            },
             "coverlet.collector": {
               "target": "Package",
               "version": "[6.0.4, )"
@@ -97,7 +105,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "Wy+EIJCtn1E=",
+  "dgSpecHash": "pibBBzsckZw=",
   "success": true,
-  "projectFilePath": "D:\\Github_Projects\\C#Work\\MachineEngine_Task\\MatchingEngine_Task.csproj",
+  "projectFilePath": "D:\\Github_Projects\\C#Work\\MatchingEngine_Task\\MatchingEngine_Task.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\ankit\\.nuget\\packages\\anglesharp\\1.7.1\\anglesharp.1.7.1.nupkg.sha512",
     "C:\\Users\\ankit\\.nuget\\packages\\coverlet.collector\\6.0.4\\coverlet.collector.6.0.4.nupkg.sha512",
     "C:\\Users\\ankit\\.nuget\\packages\\dotnetseleniumextras.pageobjects\\3.11.0\\dotnetseleniumextras.pageobjects.3.11.0.nupkg.sha512",
     "C:\\Users\\ankit\\.nuget\\packages\\dotnetseleniumextras.waithelpers\\3.11.0\\dotnetseleniumextras.waithelpers.3.11.0.nupkg.sha512",
@@ -21,7 +22,9 @@
     "C:\\Users\\ankit\\.nuget\\packages\\nunit\\4.3.2\\nunit.4.3.2.nupkg.sha512",
     "C:\\Users\\ankit\\.nuget\\packages\\nunit.analyzers\\4.7.0\\nunit.analyzers.4.7.0.nupkg.sha512",
     "C:\\Users\\ankit\\.nuget\\packages\\nunit3testadapter\\5.0.0\\nunit3testadapter.5.0.0.nupkg.sha512",
-    "C:\\Users\\ankit\\.nuget\\packages\\selenium.webdriver\\4.11.0\\selenium.webdriver.4.11.0.nupkg.sha512"
+    "C:\\Users\\ankit\\.nuget\\packages\\selenium.webdriver\\4.11.0\\selenium.webdriver.4.11.0.nupkg.sha512",
+    "C:\\Users\\ankit\\.nuget\\packages\\sharpziplib\\1.4.2\\sharpziplib.1.4.2.nupkg.sha512",
+    "C:\\Users\\ankit\\.nuget\\packages\\webdrivermanager\\2.17.7\\webdrivermanager.2.17.7.nupkg.sha512"
   ],
   "logs": []
 }
