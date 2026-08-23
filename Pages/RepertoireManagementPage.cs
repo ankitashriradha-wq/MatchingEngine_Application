@@ -5,8 +5,8 @@ using OpenQA.Selenium.Interactions;
 using OpenQA.Selenium.Support.UI;
 
 namespace MatchingEngine_Task.Pages
-{   
-  
+{
+
     class RepertoireManagementPage : BasePage
     {
 
@@ -30,8 +30,6 @@ namespace MatchingEngine_Task.Pages
 
             JavaScriptExecutorHelper.ScrollIntoView(Driver, RelatedSolutionLabel);
 
-
-
             IWebElement ReportUsageMatchLink = Driver.FindElement(ReportUsageMatch);
 
             Actions actions = new Actions(Driver);
@@ -39,11 +37,9 @@ namespace MatchingEngine_Task.Pages
             actions.Perform();
 
 
-
             ReportUsageMatchLink.Click();
 
             wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(200));
-
             JavaScriptExecutorHelper.ScrollIntoView(Driver, SoftwareFeatLabel);
 
 

@@ -1,0 +1,94 @@
+﻿using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
+using System.IO;
+using System.Net;
+
+namespace MatchingEngine_Task.Utilities
+{
+    public class TestReports
+    {
+        protected IWebDriver Driver { get; }
+        protected WebDriverWait Wait { get; }
+
+        protected TestReports(IWebDriver driver)
+        {
+            Driver = driver;
+        }
+        public static class CommonHelper
+        {
+            // Returns the directory of the executing assembly; falls back to AppContext.BaseDirectory.
+            public static string ReportDir =>
+                Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? AppContext.BaseDirectory;
+
+
+        }
+
+
+        protected void TakeScreenshot(string path)
+        {
+            if (Driver is ITakesScreenshot s)
+            {
+                var ss = s.GetScreenshot();
+                ss.SaveAsFile(path, ScreenshotImageFormat.Png);
+            }
+        }
+
+        // Example report generation method: creates a simple HTML report file with an embedded screenshot
+        // Call from tests (or subclasses) after a test completes. Selectors/paths can be adjusted.
+        protected void GenerateHtmlReport(string testName, string status, string details = null)
+        {
+            var reportsRoot = Path.Combine(CommonHelper.ReportDir, "Reports");
+            Directory.CreateDirectory(reportsRoot);
+
+            var timestamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss");
+            var safeTestName = string.Join("_", testName.Split(Path.GetInvalidFileNameChars()));
+            var filename = Path.Combine(reportsRoot, $"{safeTestName}_{timestamp}.html");
+
+            // Take screenshot
+            var screenshotFile = Path.Combine(reportsRoot, $"{safeTestName}_{timestamp}.png");
+            try
+            {
+                TakeScreenshot(screenshotFile);
+            }
+            catch
+            {
+                // ignore screenshot failures - still generate the report
+            }
+
+            // Simple HTML content
+            var sb = new StringBuilder();
+            sb.AppendLine("<html><head><meta charset=\"utf-8\"><title>Test Report</title></head><body>");
+            sb.AppendLine($"<h1>{WebUtility.HtmlEncode(testName)}</h1>");
+            sb.AppendLine($"<p><strong>Status:</strong> {WebUtility.HtmlEncode(status)}</p>");
+            sb.AppendLine($"<p><strong>Timestamp (UTC):</strong> {WebUtility.HtmlEncode(timestamp)}</p>");
+            if (!string.IsNullOrEmpty(details))
+            {
+                sb.AppendLine($"<h2>Details</h2><pre>{WebUtility.HtmlEncode(details)}</pre>");
+            }
+
+            if (File.Exists(screenshotFile))
+            {
+                // Use relative path for the image so HTML file can be opened locally
+                var relPath = Path.GetFileName(screenshotFile);
+                sb.AppendLine($"<h2>Screenshot</h2><img src=\"{WebUtility.HtmlEncode(relPath)}\" alt=\"screenshot\" style=\"max-width:100%;border:1px solid #ccc\"/>\n");
+            }
+
+            sb.AppendLine("</body></html>");
+
+            // Write report and, if screenshot exists, ensure it's next to the HTML file
+            File.WriteAllText(filename, sb.ToString(), Encoding.UTF8);
+
+            // If screenshot exists but we used absolute path, copy it next to the report to keep files together
+            if (File.Exists(screenshotFile))
+            {
+                var destScreenshot = Path.Combine(reportsRoot, Path.GetFileName(screenshotFile));
+                if (!File.Exists(destScreenshot))
+                    File.Copy(screenshotFile, destScreenshot, overwrite: true);
+            }
+        }
+    }
+}

@@ -1,9 +1,8 @@
+using MatchingEngine_Task.Resource;
+using NUnit.Framework.Constraints;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
-using SeleniumExtras.PageObjects;
 using SeleniumExtras.WaitHelpers;
-using System;
-using System.Xml.Linq;
 
 namespace MatchingEngine_Task.Pages
 {
@@ -11,6 +10,7 @@ namespace MatchingEngine_Task.Pages
     public class DashboardPage : BasePage
     {
         WebDriverWait wait;
+        IList<string> SolList = new List<string>();
 
         public DashboardPage(IWebDriver driver) : base(driver)
         {
@@ -21,8 +21,8 @@ namespace MatchingEngine_Task.Pages
         readonly By AllowSelect_element = By.Id("CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection");
         readonly By Deny_element = By.Id("CybotCookiebotDialogBodyButtonDecline");
         readonly By Solutions_Link = By.CssSelector("span#nav-toggle-solutions.MainNavLink_linkEl__ZECPn");
-        readonly By RepertoireManagementModule = By.XPath("//div[@class='BrandNavSubMenu_children__zRQnS']/div[1]/a/span[contains(text(), 'Repertoire management')]");
-
+        readonly By DistProcessing = By.XPath("//a/span[contains(text(), 'Distribution processing')]");
+        readonly By SolutionsTabList = By.XPath("//div[@class='SubNavLink_subRoot__jqzFL']/a/span[@class='SubNavLink_text___WBOF']");
 
 
         // Consolidated cookie actions into a single method using a switch-case.
@@ -57,14 +57,38 @@ namespace MatchingEngine_Task.Pages
 
         public void SolutionsLink()
         {
+
+
             var clk_SolLink = Driver.FindElement(Solutions_Link);
             clk_SolLink.Click();
 
-            wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(200));
-            wait.Until(ExpectedConditions.ElementIsVisible(RepertoireManagementModule));
+            var elements = Driver.FindElements(SolutionsTabList);
+            // collect texts into SolList
+            SolList = elements.Select(e => e.Text).ToList();
 
-            var RepertoireManagement = Driver.FindElement(RepertoireManagementModule);
-            RepertoireManagement.Click();
+            // find a match (or null if not found)
+            var val = SolList.FirstOrDefault(s => s == TestData.SolutionsTabListitem.FirstOrDefault());
+
+
+
+
+            Assert.That(SolList, Has.Count.EqualTo(TestData.SolutionsTabListitem.Count), "Solution lists have different lengths");
+            for (int i = 0; i < SolList.Count; i++)
+            {
+                Assert.That(SolList[i], Is.EqualTo(TestData.SolutionsTabListitem[i]), $"Mismatch at index, Solutions toggle list are not matching {i}");
+
+                var oneLine = $"{DateTime.UtcNow:O} Solutions: {((val == null) ? "null" : SolList[i])}";
+                Console.WriteLine(oneLine);
+            }
+
+
+
+            wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(200));
+            wait.Until(ExpectedConditions.ElementIsVisible(DistProcessing));
+
+            Driver.FindElement(DistProcessing).Click();
+
+
         }
     }
 }

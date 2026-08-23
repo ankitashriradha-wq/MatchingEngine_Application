@@ -8,15 +8,25 @@
     ".NETCoreApp,Version=v10.0": {
       "MatchingEngine_Task/1.0.0": {
         "dependencies": {
+          "AngleSharp": "1.7.1",
           "DotNetSeleniumExtras.PageObjects": "3.11.0",
           "DotNetSeleniumExtras.WaitHelpers": "3.11.0",
           "Microsoft.NET.Test.Sdk": "17.14.0",
           "NUnit": "4.3.2",
           "NUnit3TestAdapter": "5.0.0",
-          "Selenium.WebDriver": "4.11.0"
+          "Selenium.WebDriver": "4.11.0",
+          "WebDriverManager": "2.17.7"
         },
         "runtime": {
           "MatchingEngine_Task.dll": {}
+        }
+      },
+      "AngleSharp/1.7.1": {
+        "runtime": {
+          "lib/net10.0/AngleSharp.dll": {
+            "assemblyVersion": "1.7.1.0",
+            "fileVersion": "1.7.1.0"
+          }
         }
       },
       "DotNetSeleniumExtras.PageObjects/3.11.0": {
@@ -563,6 +573,27 @@
             "fileVersion": "4.0.0.0"
           }
         }
+      },
+      "SharpZipLib/1.4.2": {
+        "runtime": {
+          "lib/net6.0/ICSharpCode.SharpZipLib.dll": {
+            "assemblyVersion": "1.4.2.13",
+            "fileVersion": "1.4.2.13"
+          }
+        }
+      },
+      "WebDriverManager/2.17.7": {
+        "dependencies": {
+          "AngleSharp": "1.7.1",
+          "Newtonsoft.Json": "13.0.3",
+          "SharpZipLib": "1.4.2"
+        },
+        "runtime": {
+          "lib/netstandard2.1/WebDriverManager.dll": {
+            "assemblyVersion": "2.17.7.0",
+            "fileVersion": "2.17.7.0"
+          }
+        }
       }
     }
   },
@@ -571,6 +602,13 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "AngleSharp/1.7.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-QBblGpRB3SYD66Mls7fHyl1mWkP93n7ErWDWHc1vd9sPHhdlTkmUoY3CjgfjcWNxGF9m7xjNyztRfErXqoBKOA==",
+      "path": "anglesharp/1.7.1",
+      "hashPath": "anglesharp.1.7.1.nupkg.sha512"
     },
     "DotNetSeleniumExtras.PageObjects/3.11.0": {
       "type": "package",
@@ -683,6 +721,20 @@
       "sha512": "sha512-V8o+Nvi9/3Ix12ZzMGg+fI7sfu+HrflZkMGq8Orr+j0INbfpEEyM6KR9oaaHlm0WUXcn7dTYwyWrJxYsi6eniw==",
       "path": "selenium.webdriver/4.11.0",
       "hashPath": "selenium.webdriver.4.11.0.nupkg.sha512"
+    },
+    "SharpZipLib/1.4.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yjj+3zgz8zgXpiiC3ZdF/iyTBbz2fFvMxZFEBPUcwZjIvXOf37Ylm+K58hqMfIBt5JgU/Z2uoUS67JmTLe973A==",
+      "path": "sharpziplib/1.4.2",
+      "hashPath": "sharpziplib.1.4.2.nupkg.sha512"
+    },
+    "WebDriverManager/2.17.7": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-n56UW4bd7EE0yKQLpZ0R24dA6+Pvcwg39/VhkNKQK4gMKRNTUCZuqeo2sVw/EsoGyxiUBopsZMAkwtyoKWX/fA==",
+      "path": "webdrivermanager/2.17.7",
+      "hashPath": "webdrivermanager.2.17.7.nupkg.sha512"
     }
   }
 }
