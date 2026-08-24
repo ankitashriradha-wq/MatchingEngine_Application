@@ -16,8 +16,8 @@ Where to place chromedriver
 Notes
 -----
 - Always match the chromedriver major version to the installed Chrome major version.
-- Scripts above download the platform-specific zip from Google's public storage and extract the driver.
-- If you prefer automatic handling, use Selenium Manager or WebDriverManager to avoid manual steps.
+  
+- If you prefer automatic handling, use Selenium Manager or WebDriverManager to avoid manual steps. But unfortunately  the URLs that WebDriverManager uses to download an updated driver have changed, but the NuGet package has not been updated to use the new URLs. it appears the auto-update feature of WebDriverManager.Net is broken because Google and Microsoft have changed the URLs used to download the zip files containing web driver executables.
 
 References
 ----------
